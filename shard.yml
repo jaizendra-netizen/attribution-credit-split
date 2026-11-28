@@ -1,0 +1,8 @@
+name: attribution-credit-split
+version: 1.0.0
+description: Split the revenue of a won deal across its touchpoints with first-touch, last-touch, linear and U-shaped attribution models.
+license: MIT
+crystal: ">= 1.10.0"
+targets:
+  attribution-credit-split:
+    main: src/cli.cr
