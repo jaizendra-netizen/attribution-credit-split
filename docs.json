@@ -1,0 +1,10 @@
+{
+  "name": "attribution-credit-split",
+  "description": "Crystal CLI and library: split a won deal's revenue across touchpoints with first, last, linear and U-shaped attribution, MIT",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}

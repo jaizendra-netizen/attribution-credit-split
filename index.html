@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>attribution-credit-split | OneGTMLab</title>
+<meta name="description" content="Crystal CLI and library: split a won deal&#x27;s revenue across touchpoints with first, last, linear and U-shaped attribution, MIT">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">attribution-credit-split</h1>
+<p dir="auto">A small Crystal command-line tool and library that shares the revenue of one won deal across the touchpoints that led to it, using an<br>
+<a href="https://www.onegtmlab.dev/glossary/attribution-model">attribution model</a>: first touch, last touch, linear or U-shaped. List the touches in the order they happened. When<br>
+a channel appears more than once its credit is added up. Crystal 1.10 or later, no dependencies.<br>
+Built by <a href="https://www.onegtmlab.dev/glossary/attribution-model">OneGTMLab</a> (GTM engineering for B2B teams).</p>
+<h2 dir="auto">Install</h2>
+<div class="highlight highlight-source-yaml" dir="auto"><pre class="notranslate"><span class="pl-ent">dependencies</span>:
+  <span class="pl-ent">attribution-credit-split</span>:
+    <span class="pl-ent">github</span>: <span class="pl-s">jaizendra-netizen/attribution-credit-split</span></pre></div>
+<p dir="auto">Or build the command: <code class="notranslate">shards build</code> (the binary lands in <code class="notranslate">bin/</code>).</p>
+<h2 dir="auto">Use</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">attribution-credit-split --model u-shaped --revenue 12000 --touches linkedin,webinar,email,demo</pre></div>
+<pre class="notranslate"><code class="notranslate">model u-shaped, revenue 12000.0, 4 touches
+linkedin         4800.0  40.0%
+webinar          1200.0  10.0%
+email            1200.0  10.0%
+demo             4800.0  40.0%
+</code></pre>
+<p dir="auto">U-shaped gives 40% to the first touch, 40% to the last and shares the other 20% between the touches in the middle (one touch gets everything, two touches 50% each).</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">attribution-credit-split --model linear --revenue 900 --touches email,linkedin,email</pre></div>
+<pre class="notranslate"><code class="notranslate">model linear, revenue 900.0, 3 touches
+email             600.0  66.7%
+linkedin          300.0  33.3%
+</code></pre>
+<p dir="auto">Models: <code class="notranslate">first</code>, <code class="notranslate">last</code>, <code class="notranslate">linear</code>, <code class="notranslate">u-shaped</code> (default <code class="notranslate">linear</code>). An unknown model, a revenue that is not a number or an unknown option prints <code class="notranslate">error: ...</code> and exits 1.<br>
+From code: <code class="notranslate">AttributionCreditSplit.split("linear", 900.0, ["email", "linkedin", "email"])</code>.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">crystal spec</pre></div>
+<p dir="auto">MIT licence.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/attribution-credit-split">github.com/jaizendra-netizen/attribution-credit-split</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>
